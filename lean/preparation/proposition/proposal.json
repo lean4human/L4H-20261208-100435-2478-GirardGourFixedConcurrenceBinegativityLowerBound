@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\sigma$ is an arbitrary positive semidefinite complex $4\\times4$ matrix of trace one, with indices in $\\{0,1\\}^2$.",
+      "id": "two-qubit-density",
+      "lean_fragment": "abbrev GirardGourTwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\ndef girardGourIsDensity (σ : GirardGourTwoQubitMatrix) : Prop :=\n  σ.PosSemidef ∧ σ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].",
+      "id": "partial-transpose-and-binegativity",
+      "lean_fragment": "def girardGourPartialTranspose (σ : GirardGourTwoQubitMatrix) : GirardGourTwoQubitMatrix :=\n  fun (i, j) (k, l) => σ (i, l) (k, j)\n\n/-- The binegativity in Eq. (1). The spectral negative part is positive semidefinite. -/\nnoncomputable def girardGourBinegativity (σ : GirardGourTwoQubitMatrix) : ℝ :=\n  ((girardGourPartialTranspose σ)⁻).trace.re +\n    2 * ((girardGourPartialTranspose ((girardGourPartialTranspose σ)⁻))⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be the standard two-qubit concurrence. On a unit vector $\\psi$ it is $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$. On a mixed state it is the infimum of the weighted average of this quantity over finite pure-state decompositions.",
+      "id": "convex-roof-concurrence",
+      "lean_fragment": "noncomputable def girardGourPureConcurrence (ψ : Fin 2 × Fin 2 → ℂ) : ℝ :=\n  2 * ‖ψ (0, 0) * ψ (1, 1) - ψ (0, 1) * ψ (1, 0)‖\n\n/-- The convex roof over finite decompositions into unit vectors. For a density matrix\nthe trace condition ensures that the nonnegative weights sum to one. -/\nnoncomputable def girardGourConcurrence (σ : GirardGourTwoQubitMatrix) : ℝ :=\n  sInf {s | ∃ (k : ℕ) (p : Fin k → ℝ) (ψ : Fin k → Fin 2 × Fin 2 → ℂ),\n    (∀ i, 0 ≤ p i) ∧ (∀ i, ∑ x, ‖ψ i x‖ ^ 2 = 1) ∧\n      σ = ∑ i, (p i : ℂ) • vecMulVec (ψ i) (star (ψ i)) ∧\n      s = ∑ i, p i * girardGourPureConcurrence (ψ i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(c)=\\frac{\\nu_c}{2}\\left(1+\\frac{c}{\\sqrt{(1-c)^2+c^2}}\\right).",
+      "id": "boundary-curve",
+      "lean_fragment": "noncomputable def girardGourNuAtConcurrence (c : ℝ) : ℝ :=\n  Real.sqrt ((1 - c) ^ 2 + c ^ 2) - (1 - c)\n\n/-- The binegativity boundary in Eq. (7), indexed by concurrence. -/\nnoncomputable def girardGourFixedConcurrenceBound (c : ℝ) : ℝ :=\n  girardGourNuAtConcurrence c / 2 * (1 + c / Real.sqrt ((1 - c) ^ 2 + c ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(C(\\sigma))\\le N_2(\\sigma).",
+      "id": "universal-lower-bound",
+      "lean_fragment": "(∀ σ : GirardGourTwoQubitMatrix, girardGourIsDensity σ →\n    girardGourFixedConcurrenceBound (girardGourConcurrence σ) ≤ girardGourBinegativity σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_c=c|\\phi^+\\rangle\\langle\\phi^+|+(1-c)|10\\rangle\\langle10|,\\qquad",
+      "id": "explicit-attainment",
+      "lean_fragment": "noncomputable def girardGourSigma (c : ℝ) : GirardGourTwoQubitMatrix :=\n  let bell : Fin 2 × Fin 2 → ℂ := fun (i, j) =>\n    if i = j then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0\n  let ket10 : Fin 2 × Fin 2 → ℂ := fun x => if x = (1, 0) then 1 else 0\n  (c : ℂ) • vecMulVec bell (star bell) +\n    ((1 - c : ℝ) : ℂ) • vecMulVec ket10 (star ket10)\n\n/-- The conjecture after Eq. (7) and its attainment by Eq. (6) on the full interval. -/\ndef wishpool_target_prop : Prop :=\n  (∀ σ : GirardGourTwoQubitMatrix, girardGourIsDensity σ →\n    girardGourFixedConcurrenceBound (girardGourConcurrence σ) ≤ girardGourBinegativity σ) ∧\n  (∀ c : ℝ, 0 ≤ c → c ≤ 1 →\n    girardGourIsDensity (girardGourSigma c) ∧\n    girardGourConcurrence (girardGourSigma c) = c ∧\n    girardGourBinegativity (girardGourSigma c) = girardGourFixedConcurrenceBound c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-510f8146753c0c5441f4fa8c056fc80b24194d87",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asserts the lower bound for every two-qubit density matrix and includes attainment by the mixture of the Bell state and |10⟩ at every c in [0,1].",
+      "credit": "Mark W. Girard and Gilad Gour posed the conjecture and computed the attaining family in 2017. Verstraete, Audenaert, Dehaene and De Moor proved the negativity comparison in Eq. (5). TrureTuring proved Eq. (8) in Lean and recorded the subsequent written derivation for fixed concurrence.",
+      "motivation": "For each prescribed concurrence, the conjecture asks for the smallest binegativity of a two-qubit state.",
+      "statement": "Let $\\sigma$ be a two-qubit density matrix and let $\\Gamma$ denote partial transpose on the second qubit, so $(\\sigma^\\Gamma)_{ij,kl}=\\sigma_{il,kj}$. For a Hermitian matrix $X$, write $X_-$ for its positive semidefinite negative part. Define\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\nLet $C$ be the standard two-qubit concurrence. On a unit vector $\\psi$ it is $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$. On a mixed state it is the infimum of the weighted average of this quantity over finite pure-state decompositions.\n\nFor $c\\in[0,1]$ set\n$$\n\\nu_c=\\sqrt{(1-c)^2+c^2}-(1-c),\\qquad\nB(c)=\\frac{\\nu_c}{2}\\left(1+\\frac{c}{\\sqrt{(1-c)^2+c^2}}\\right).\n$$\nEquation (5) gives $\\nu_{C(\\sigma)}\\le N(\\sigma)$, with $\\nu_c$ the minimum negativity at concurrence $c$. Girard and Gour conjecture after Eq. (7) that every two-qubit density matrix satisfies\n$$\nB(C(\\sigma))\\le N_2(\\sigma).\n$$\nThe paper gives the attaining family in Eq. (6),\n$$\n\\sigma_c=c|\\phi^+\\rangle\\langle\\phi^+|+(1-c)|10\\rangle\\langle10|,\\qquad\n|\\phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}.\n$$\nFor every $c\\in[0,1]$ these density matrices satisfy $C(\\sigma_c)=c$, $N(\\sigma_c)=\\nu_c$, and $N_2(\\sigma_c)=B(c)$ by Eqs. (5)–(7). Thus the proposed universal inequality makes $B(c)$ the exact minimum binegativity at fixed concurrence $c$.",
+      "title": "Girard and Gour’s Fixed-Concurrence Lower Bound on Two-Qubit Binegativity"
+    },
+    "zh": {
+      "contribution": "Lean 目标断言所有双量子比特密度矩阵满足所给下界，并要求贝尔态与基态 |10⟩ 的混合态在整个闭区间 [0,1] 上达到该下界。",
+      "credit": "Mark W. Girard 与 Gilad Gour 于 2017 年提出猜想并计算取等态族。Verstraete、Audenaert、Dehaene 与 De Moor 证明了式（5）所引负性比较。TrureTuring 形式化证明了式（8），并记录固定纠缠度下界的书面推导。",
+      "motivation": "原猜想要求确定每个给定纠缠度下双量子比特态的最小双负性。",
+      "statement": "设 $\\sigma$ 为双量子比特密度矩阵，$\\Gamma$ 表示对第二个量子比特作部分转置，即 $(\\sigma^\\Gamma)_{ij,kl}=\\sigma_{il,kj}$。对厄米矩阵 $X$，记 $X_-$ 为其半正定负部。定义负性与双负性\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\n记 $C$ 为标准双量子比特纠缠度（concurrence）。对单位向量 $\\psi$，它等于 $2|\\psi_{00}\\psi_{11}-\\psi_{01}\\psi_{10}|$。对混合态，取所有有限纯态分解中该量的加权平均值的下确界。\n\n对 $c\\in[0,1]$，令\n$$\n\\nu_c=\\sqrt{(1-c)^2+c^2}-(1-c),\\qquad\nB(c)=\\frac{\\nu_c}{2}\\left(1+\\frac{c}{\\sqrt{(1-c)^2+c^2}}\\right).\n$$\n式（5）给出 $\\nu_{C(\\sigma)}\\le N(\\sigma)$，其中 $\\nu_c$ 是纠缠度为 $c$ 时的最小负性。Girard 与 Gour 紧接式（7）猜想，每个双量子比特密度矩阵都满足\n$$\nB(C(\\sigma))\\le N_2(\\sigma).\n$$\n原文在式（6）给出达到等号的态族\n$$\n\\sigma_c=c|\\phi^+\\rangle\\langle\\phi^+|+(1-c)|10\\rangle\\langle10|,\\qquad\n|\\phi^+\\rangle=(|00\\rangle+|11\\rangle)/\\sqrt{2}.\n$$\n由式（5）至式（7），对每个 $c\\in[0,1]$，这些密度矩阵满足 $C(\\sigma_c)=c$、$N(\\sigma_c)=\\nu_c$ 和 $N_2(\\sigma_c)=B(c)$。因此，上述普适不等式将给出固定纠缠度 $c$ 时双负性的精确最小值 $B(c)$。",
+      "title": "Girard 与 Gour 的双量子比特固定纠缠度双负性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100435-2478-GirardGourFixedConcurrenceBinegativityLowerBound",
+  "review_scope": {
+    "boundary_cases": "The product-state endpoint has concurrence and binegativity zero. The Bell-state endpoint has concurrence and binegativity one.",
+    "correspondence": {
+      "conclusion": "B(C(σ)) ≤ N₂(σ) for each density σ. At each prescribed c, the Eq. (6) state is a density of concurrence c and binegativity B(c).",
+      "correspondence": "The fixed paper, bilingual publication, frozen README and preparation copy agree on Eqs. (1), (5)–(7), the inequality direction and the Bell-state mixture. In Lean, the two conjuncts express the lower bound and attainment.",
+      "definitions": "Complex 4 by 4 density matrices, partial transpose on the second qubit, spectral negative part, and standard finite-ensemble convex-roof concurrence.",
+      "hypotheses": "Positive semidefiniteness and trace one for the universal inequality. The witness family is indexed by 0 ≤ c ≤ 1.",
+      "reviewer": "site-review-vptcJ7zyWcsRJjeT0IJ1cAb25h1FoflNvop16GytBW8",
+      "scope": "This is the fixed-concurrence conjecture after Eq. (7), together with its explicit minimizers. The fixed-negativity bound in Eq. (8), two sides of Eq. (9), and the channel monotonicity questions have distinct targets.",
+      "source_statement": "Mark W. Girard and Gilad Gour, The binegativity of two qubits, arXiv:1701.02724v3, p. 2, paragraph after Eq. (7) and Fig. 1. https://arxiv.org/html/1701.02724v3#p11.1"
+    },
+    "dependencies": "The frozen target elaborated independently with Lean 4.35.0 and Mathlib. The written proof uses Verstraete et al., Theorem 2, a scalar monotonicity and inverse relation, and the Eq. (8) bound at actual negativity. The source gives the attainment computation.",
+    "domains": "All two-qubit density matrices, and every real c in [0,1] for the attaining family.",
+    "nonvacuity": "The Eq. (6) state is a convex mixture of two normalized pure-state projectors at every parameter in the closed interval.",
+    "preparer": "site-publication-510f8146753c0c5441f4fa8c056fc80b24194d87",
+    "reviewer": "site-review-vptcJ7zyWcsRJjeT0IJ1cAb25h1FoflNvop16GytBW8",
+    "source_sha256": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9",
+    "target_digest": "6c98f122d5c570f69f5150c8caba5effe40790821d20a35208f9f552a6da20fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "arXiv:1701.02724v3, printed and PDF p. 2, paragraph immediately after Eq. (7), Fig. 1, and Eqs. (5)–(7).",
+    "path": "README.md",
+    "prior_credit": "Girard and Gour proposed the universal lower bound and gave the attaining family in Eqs. (6)–(7). Verstraete, Audenaert, Dehaene and De Moor proved the negativity lower bound cited in Eq. (5). TrureTuring proved Eq. (8) in Lean and recorded a written derivation for fixed concurrence by combining Eq. (5) with the monotonicity of the fixed-negativity curve. The general Eq. (5) inequality for the convex-roof concurrence and the full fixed-concurrence conclusion lack formal proof evidence at the cited revision.",
+    "revision": "510f8146753c0c5441f4fa8c056fc80b24194d87",
+    "sha256": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9"
+  },
+  "source_digest": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9",
+  "sources": {
+    "README.md": {
+      "sha256": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic\nimport Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\n\nopen Matrix\nopen scoped MatrixOrder ComplexOrder\n\nabbrev GirardGourTwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\ndef girardGourIsDensity (σ : GirardGourTwoQubitMatrix) : Prop :=\n  σ.PosSemidef ∧ σ.trace = 1\n\n/-- Partial transpose on the second qubit. -/\ndef girardGourPartialTranspose (σ : GirardGourTwoQubitMatrix) : GirardGourTwoQubitMatrix :=\n  fun (i, j) (k, l) => σ (i, l) (k, j)\n\n/-- The binegativity in Eq. (1). The spectral negative part is positive semidefinite. -/\nnoncomputable def girardGourBinegativity (σ : GirardGourTwoQubitMatrix) : ℝ :=\n  ((girardGourPartialTranspose σ)⁻).trace.re +\n    2 * ((girardGourPartialTranspose ((girardGourPartialTranspose σ)⁻))⁻).trace.re\n\nnoncomputable def girardGourPureConcurrence (ψ : Fin 2 × Fin 2 → ℂ) : ℝ :=\n  2 * ‖ψ (0, 0) * ψ (1, 1) - ψ (0, 1) * ψ (1, 0)‖\n\n/-- The convex roof over finite decompositions into unit vectors. For a density matrix\nthe trace condition ensures that the nonnegative weights sum to one. -/\nnoncomputable def girardGourConcurrence (σ : GirardGourTwoQubitMatrix) : ℝ :=\n  sInf {s | ∃ (k : ℕ) (p : Fin k → ℝ) (ψ : Fin k → Fin 2 × Fin 2 → ℂ),\n    (∀ i, 0 ≤ p i) ∧ (∀ i, ∑ x, ‖ψ i x‖ ^ 2 = 1) ∧\n      σ = ∑ i, (p i : ℂ) • vecMulVec (ψ i) (star (ψ i)) ∧\n      s = ∑ i, p i * girardGourPureConcurrence (ψ i)}\n\n/-- The boundary value of negativity in Eq. (5), indexed by concurrence. -/\nnoncomputable def girardGourNuAtConcurrence (c : ℝ) : ℝ :=\n  Real.sqrt ((1 - c) ^ 2 + c ^ 2) - (1 - c)\n\n/-- The binegativity boundary in Eq. (7), indexed by concurrence. -/\nnoncomputable def girardGourFixedConcurrenceBound (c : ℝ) : ℝ :=\n  girardGourNuAtConcurrence c / 2 * (1 + c / Real.sqrt ((1 - c) ^ 2 + c ^ 2))\n\n/-- The family in Eq. (6), mixing the Bell state with the basis state at `(1, 0)`. -/\nnoncomputable def girardGourSigma (c : ℝ) : GirardGourTwoQubitMatrix :=\n  let bell : Fin 2 × Fin 2 → ℂ := fun (i, j) =>\n    if i = j then ((1 / Real.sqrt 2 : ℝ) : ℂ) else 0\n  let ket10 : Fin 2 × Fin 2 → ℂ := fun x => if x = (1, 0) then 1 else 0\n  (c : ℂ) • vecMulVec bell (star bell) +\n    ((1 - c : ℝ) : ℂ) • vecMulVec ket10 (star ket10)\n\n/-- The conjecture after Eq. (7) and its attainment by Eq. (6) on the full interval. -/\ndef wishpool_target_prop : Prop :=\n  (∀ σ : GirardGourTwoQubitMatrix, girardGourIsDensity σ →\n    girardGourFixedConcurrenceBound (girardGourConcurrence σ) ≤ girardGourBinegativity σ) ∧\n  (∀ c : ℝ, 0 ≤ c → c ≤ 1 →\n    girardGourIsDensity (girardGourSigma c) ∧\n    girardGourConcurrence (girardGourSigma c) = c ∧\n    girardGourBinegativity (girardGourSigma c) = girardGourFixedConcurrenceBound c)\n",
+    "state": "preparing",
+    "target_digest": "6c98f122d5c570f69f5150c8caba5effe40790821d20a35208f9f552a6da20fb"
+  },
+  "target_id": "proposition"
+}
