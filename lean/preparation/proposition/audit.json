@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Product states, pure entangled states and all mixed ranks are in range.",
+      "clause": "two-qubit-density",
+      "conclusion": "The predicate selects exactly the source domain of two-qubit states.",
+      "definitions": "Fin 2 × Fin 2 indexes the computational basis of the two factors. PosSemidef includes Hermiticity.",
+      "dependencies": "Mathlib Matrix.PosSemidef and Matrix.trace.",
+      "hypotheses": "Positive semidefiniteness and trace one express the density hypothesis without a rank or entanglement restriction.",
+      "nonvacuity": "The projections onto |10⟩ and the normalized Bell vector are density matrices.",
+      "quantifiers": "The universal bound ranges over every pair-indexed complex 4 by 4 matrix satisfying the density predicate.",
+      "scope_and_credit": "Girard and Gour, arXiv:1701.02724v3, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive partial transpose gives zero at both stages.",
+      "clause": "partial-transpose-and-binegativity",
+      "conclusion": "Both stages of Eq. (1) agree with the target, and the real trace component equals the trace on these matrices.",
+      "definitions": "Partial transpose exchanges only the second coordinates. The spectral negative part is positive semidefinite and its trace is real. The coefficient of the second trace is two.",
+      "dependencies": "Mathlib Hermitian functional calculus for the spectral negative part, with MatrixOrder and ComplexOrder.",
+      "hypotheses": "Partial transpose preserves Hermiticity. Each spectral negative part is Hermitian before the next partial transpose.",
+      "nonvacuity": "The endpoint c = 1 has a negative partial-transpose eigenvalue and binegativity one.",
+      "quantifiers": "The formula is used for every density matrix and for each member of the attaining family.",
+      "scope_and_credit": "Girard and Gour define the two-stage spectral quantity on p. 1, Eq. (1), with the ordinary negativity as background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant vanishes on product vectors. Rank-one decompositions are included.",
+      "clause": "convex-roof-concurrence",
+      "conclusion": "The target uses the standard concurrence evaluated on the given state and on each proposed minimizer.",
+      "definitions": "The pure value is twice the norm of the coefficient determinant. The convex roof uses nonnegative real weights and outer products of unit vectors.",
+      "dependencies": "Mathlib vecMulVec, finite sums and sInf. Wootters, arXiv:quant-ph/9709029, pp. 9–10, proves the minimum-average characterization.",
+      "hypotheses": "For density matrices the trace equality implies the ensemble weights sum to one because each projector has trace one.",
+      "nonvacuity": "The finite Hermitian spectral decomposition supplies an ensemble for every density matrix, and every ensemble average is nonnegative.",
+      "quantifiers": "The infimum ranges over finite ensembles of arbitrary size, indexed by Fin k.",
+      "scope_and_credit": "The concurrence convention serves Eq. (5) and the conjecture after Eq. (7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c = 0 the square root is one and ν₀ is zero, giving B(0) = 0. At c = 1 the square root and ν₁ are one, giving B(1) = 1.",
+      "clause": "boundary-curve",
+      "conclusion": "The two real-valued definitions give exactly the claimed curve B(c).",
+      "definitions": "ν_c is the Eq. (5) boundary value √((1−c)²+c²)−(1−c). The Eq. (7) expression uses that value.",
+      "dependencies": "Real.sqrt and arithmetic. Verstraete, Audenaert, Dehaene and De Moor, Theorem 2, establishes the negativity bound cited in Eq. (5).",
+      "hypotheses": "The sum of squares in the denominator is positive since c and 1−c cannot both vanish.",
+      "nonvacuity": "The paper evaluates the curve on the full interval using the densities from Eq. (6).",
+      "quantifiers": "The curve is evaluated at C(σ) for every density matrix and at every c in [0,1] for the attaining family.",
+      "scope_and_credit": "Girard and Gour, p. 2, Eqs. (5) and (7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes separable states at c = 0 and maximally entangled states at c = 1.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The inequality direction is B(C(σ)) ≤ N₂(σ).",
+      "definitions": "The left side is the prescribed curve at the actual concurrence of σ. The right side is the spectral binegativity of σ.",
+      "dependencies": "The exact frozen Target.lean elaborates on Lean 4.35.0 with the pinned Mathlib. The written derivation uses Eq. (5) and the fixed-negativity theorem for Eq. (8).",
+      "hypotheses": "The sole matrix hypothesis is density. Equation (5) supplies a background bound on actual negativity and imposes no extra premise.",
+      "nonvacuity": "The source supplies density matrices realizing each concurrence in the interval.",
+      "quantifiers": "One universal quantifier over the entire two-qubit density domain.",
+      "scope_and_credit": "Girard and Gour conjectured the universal assertion after Eq. (7), p. 2 and Fig. 1. The TrureTuring dossier gives a later written derivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c = 0 the witness is |10⟩⟨10|. At c = 1 it is the Bell projector.",
+      "clause": "explicit-attainment",
+      "conclusion": "The stated witness is a density with concurrence c and binegativity B(c), which establishes sharpness when joined to the universal inequality.",
+      "definitions": "The weights are c and 1−c, and vecMulVec builds the two projectors from the normalized Bell vector and the basis vector at (1,0).",
+      "dependencies": "The written source computes concurrence and the two negativities in Eqs. (5)–(7), with the family included in Appendix A. The equality involving standard negativity is supporting context.",
+      "hypotheses": "The interval makes the weights nonnegative. Their sum is one.",
+      "nonvacuity": "A concrete state is specified for every c, including both endpoints.",
+      "quantifiers": "The second conjunct ranges over every real c from zero to one inclusive.",
+      "scope_and_credit": "Girard and Gour give the family and its values in Eqs. (6)–(7), p. 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99fb14c6cf7dffc198a8190e90f259176bf5c28a92d34cd0acf4e66ef5d772ba",
+  "repository": "lean4human/L4H-20261208-100435-2478-GirardGourFixedConcurrenceBinegativityLowerBound",
+  "reviewer_operation": "site-review-vptcJ7zyWcsRJjeT0IJ1cAb25h1FoflNvop16GytBW8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v3 source explicitly conjectures the universal lower bound immediately after Eq. (7) and identifies the Eq. (6) state family as minimizers. The definitions, state domain, curve, inequality direction and attainment are preserved in the frozen Lean target. The v1 and v2 papers also contain this conjecture. The original authors are Mark W. Girard and Gilad Gour, and 2017 is supported by the first arXiv submission. Verstraete et al., Theorem 2, supplies Eq. (5). The fixed TrureTuring archive gives a written proof through Eq. (8) and credits the original paper for the attainment values.",
+  "source_digest": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9",
+  "target_id": "proposition"
+}
