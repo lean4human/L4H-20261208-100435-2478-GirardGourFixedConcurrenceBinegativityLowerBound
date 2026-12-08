@@ -24,6 +24,30 @@
           "value": "该锐下界确定了每个指定纠缠度下双量子比特态的最小双负性，并给出达到最小值的具体状态。"
         }
       },
+      "review": {
+        "boundary_cases": "The product-state endpoint has concurrence and binegativity zero. The Bell-state endpoint has concurrence and binegativity one.",
+        "correspondence": {
+          "conclusion": "B(C(σ)) ≤ N₂(σ) for each density σ. At each prescribed c, the Eq. (6) state is a density of concurrence c and binegativity B(c).",
+          "correspondence": "The fixed paper, bilingual publication, frozen README and preparation copy agree on Eqs. (1), (5)–(7), the inequality direction and the Bell-state mixture. In Lean, the two conjuncts express the lower bound and attainment.",
+          "definitions": "Complex 4 by 4 density matrices, partial transpose on the second qubit, spectral negative part, and standard finite-ensemble convex-roof concurrence.",
+          "hypotheses": "Positive semidefiniteness and trace one for the universal inequality. The witness family is indexed by 0 ≤ c ≤ 1.",
+          "reviewer": "site-review-vptcJ7zyWcsRJjeT0IJ1cAb25h1FoflNvop16GytBW8",
+          "scope": "This is the fixed-concurrence conjecture after Eq. (7), together with its explicit minimizers. The fixed-negativity bound in Eq. (8), two sides of Eq. (9), and the channel monotonicity questions have distinct targets.",
+          "source_statement": "Mark W. Girard and Gilad Gour, The binegativity of two qubits, arXiv:1701.02724v3, p. 2, paragraph after Eq. (7) and Fig. 1. https://arxiv.org/html/1701.02724v3#p11.1"
+        },
+        "dependencies": "The frozen target elaborated independently with Lean 4.35.0 and Mathlib. The written proof uses Verstraete et al., Theorem 2, a scalar monotonicity and inverse relation, and the Eq. (8) bound at actual negativity. The source gives the attainment computation.",
+        "domains": "All two-qubit density matrices, and every real c in [0,1] for the attaining family.",
+        "evidence": {
+          "audit_sha256": "257f553d408254a81d663355c33e08a28869ffe2292454e7ef38f5c4b5c10f8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99fb14c6cf7dffc198a8190e90f259176bf5c28a92d34cd0acf4e66ef5d772ba"
+        },
+        "nonvacuity": "The Eq. (6) state is a convex mixture of two normalized pure-state projectors at every parameter in the closed interval.",
+        "preparer": "site-publication-510f8146753c0c5441f4fa8c056fc80b24194d87",
+        "reviewer": "site-review-vptcJ7zyWcsRJjeT0IJ1cAb25h1FoflNvop16GytBW8",
+        "source_sha256": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9",
+        "target_digest": "6c98f122d5c570f69f5150c8caba5effe40790821d20a35208f9f552a6da20fb"
+      },
       "source": {
         "authors": [
           "Mark W. Girard",
@@ -35,7 +59,7 @@
         "revision": "510f8146753c0c5441f4fa8c056fc80b24194d87",
         "sha256": "997a83ba65e9aeebc4abf612b7a9e724e07fae0833ec16e325178d3555d6f4f9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c98f122d5c570f69f5150c8caba5effe40790821d20a35208f9f552a6da20fb"
     }
   }
